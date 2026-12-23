@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+<main class="app-shell">
+  
+  <header class="top-bar">
+    <div class="brand">
+      <h1>讀書進度 × 甜點翻牌</h1>
+      <p>完成讀書任務，賺取翻牌遊戲券！</p>
+    </div>
+    <div class="ticket-badge" title="完成任務可獲得遊戲券">
+      <span>🎟️ 翻牌券：</span>
+      <strong id="ticketCount">1</strong>
+    </div>
+  </header>
+
+  <nav class="tab-nav">
+    <button type="button" class="tab-btn active" data-tab="plannerTab">📝 讀書進度清單</button>
+    <button type="button" class="tab-btn" data-tab="gameTab">🃏 甜點翻牌獎勵</button>
+  </nav>
+
+  <section id="plannerTab" class="tab-panel active">
+    <div class="progress-card">
+      <div class="progress-info">
+        <span>總體完成進度</span>
+        <span id="progressText">0% (0/0)</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <form class="task-form" id="taskForm">
+      <input 
+        type="text" 
+        id="taskInput" 
+        placeholder="輸入待辦事項（勾選完成可賺 1 張券）..." 
+        autocomplete="off" 
+        required 
+      />
+      <select id="categorySelect" aria-label="選擇分類">
+        <option value="required">必修</option>
+        <option value="general">通識</option>
+        <option value="project">專案</option>
+      </select>
+      <button type="submit" class="primary-btn">新增</button>
+    </form>
+
+    <div class="filter-row" id="filterBar">
+      <button type="button" class="filter-btn active" data-filter="all">全部</button>
+      <button type="button" class="filter-btn" data-filter="active">進行中</button>
+      <button type="button" class="filter-btn" data-filter="completed">已完成</button>
+      <button type="button" class="reset-link" id="resetDemoBtn">重置範例</button>
+    </div>
+
+    <ul class="task-list" id="taskList"></ul>
+    <div class="empty-state" id="emptyState" hidden>目前沒有符合條件的待辦事項 ✨</div>
+  </section>
+
+  <section id="gameTab" class="tab-panel" hidden>
+    <div class="stats-bar">
+      <div class="stat-box">
+        <span class="stat-label">翻牌步數</span>
+        <span class="stat-value" id="movesCount">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">經過時間</span>
+        <span class="stat-value" id="timerText">00:00</span>
+      </div>
+      <button type="button" class="primary-btn" id="startGameBtn">花 1 張券開始</button>
+    </div>
+
+    <div class="game-lock-overlay" id="gameLockOverlay">
+      <p id="lockMessage">點擊「花 1 張券開始」解鎖本局翻牌挑戰！</p>
+    </div>
+
+    <div class="card-grid" id="cardGrid"></div>
+  </section>
+
+  <div class="win-modal" id="winModal" hidden>
+    <div class="modal-content">
+      <div class="trophy-icon">🎉</div>
+      <h2>甜點配對大成功！</h2>
+      <p id="finalSummary">你總共花了 0 步，耗時 00:00 完成挑戰。</p>
+      <button type="button" class="primary-btn" id="closeModalBtn">回到頁面</button>
+    </div>
+  </div>
+</main>
